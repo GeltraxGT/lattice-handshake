@@ -469,13 +469,31 @@ def _try_downgrade(client_factory, server_factory, handshake_module):
     if handshake_module is not None:
         hybrid = getattr(handshake_module, "GROUP_HYBRID", hybrid)
         classical = getattr(handshake_module, "GROUP_X25519", classical)
+        if isinstance(hybrid, str) or isinstance(classical, str):
+            # Integrated Slice B keeps group ids in lattice.wire.
+            try:
+                from lattice import wire as _wire
+                hybrid = getattr(_wire, "GROUP_X25519_LATTICE_TOY", hybrid)
+                classical = getattr(_wire, "GROUP_X25519", classical)
+            except Exception:
+                pass
 
     last_error = None
+    # Strategy 1: client offers its full list (hybrid strongest); a
+    # classical-only server chooses the weaker group and the client's
+    # downgrade policy must refuse it. Strategy 2 (fallback for
+    # implementations/stubs without that policy): hybrid-only client
+    # vs classical-only server must fail to agree.
+    attempts = []
     for kwarg in ("groups", "offered_groups", "supported_groups"):
+        attempts.append((kwarg, None, [classical]))
+        attempts.append((kwarg, [hybrid], [classical]))
+    for kwarg, client_groups, server_groups in attempts:
         try:
-            client = client_factory(**{kwarg: [hybrid]})
-            server = server_factory(**{kwarg: [classical]})
-        except TypeError as exc:
+            client = (client_factory() if client_groups is None
+                      else client_factory(**{kwarg: client_groups}))
+            server = server_factory(**{kwarg: server_groups})
+        except (TypeError, ValueError) as exc:
             last_error = exc
             continue
         steps, result = _record_run(client, server, "downgrade_attack")
@@ -584,8 +602,25 @@ def build_trace(client_factory=None, server_factory=None,
         for i, step in enumerate(dg_steps):
             step["index"] = i
 
-    rows = size_comparison if size_comparison is not None else list(
-        REFERENCE_SIZE_ROWS)
+    if size_comparison is not None:
+        rows = size_comparison
+    else:
+        rows = list(REFERENCE_SIZE_ROWS)
+        try:
+            from lattice import kem as _kem
+            rows.insert(0, {
+                "name": "Lattice Handshake toy hybrid (this project, measured)",
+                "kind": "measured_toy",
+                "client_share_bytes": 32 + _kem.PK_BYTES,
+                "server_share_bytes": 32 + _kem.CT_BYTES,
+                "source": ("Measured: X25519 share 32 B + toy KEM public "
+                           "key %d B (client) / ciphertext %d B (server), "
+                           "from lattice.kem size constants. Toy "
+                           "parameters, insecure."
+                           % (_kem.PK_BYTES, _kem.CT_BYTES)),
+            })
+        except Exception:
+            pass
     return {
         "schema": SCHEMA_NAME,
         "schema_version": SCHEMA_VERSION,
