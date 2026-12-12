@@ -121,3 +121,8 @@ def open_record(key: bytes, iv: bytes, seq: int, record: bytes,
     if not hmac.compare_digest(tag, expected):
         raise ValueError("record authentication failed")
     return chacha20_xor(enc_key, _nonce(iv, seq), 0, ciphertext)
+
+
+# Short aliases used by lattice.handshake (contract interface).
+seal = seal_record
+open = open_record

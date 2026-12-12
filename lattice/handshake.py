@@ -412,6 +412,22 @@ class Client(_Endpoint):
         return own
 
 
+    def handle(self, frame):
+        """Generic frame dispatch (integration convenience).
+
+        Routes by message type to the specific handler; returns whatever
+        that handler returns (frame, list of frames, or None).
+        """
+        msg_type = frame[0] if frame else None
+        if msg_type == wire.MSG_SERVER_HELLO:
+            return self.handle_server_hello(frame)
+        if msg_type == wire.MSG_FINISHED:
+            return self.handle_finished(frame)
+        if msg_type == wire.MSG_APPLICATION_DATA:
+            return self.receive_app_data(frame)
+        raise HandshakeError("client cannot handle frame type %r" % (msg_type,))
+
+
 class Server(_Endpoint):
     """Handshake server.
 
@@ -536,3 +552,14 @@ class Server(_Endpoint):
         self._add_to_transcript(frame)
         self.state = State.FINISHED_VERIFIED
         self.state = State.ESTABLISHED
+
+    def handle(self, frame):
+        """Generic frame dispatch (integration convenience)."""
+        msg_type = frame[0] if frame else None
+        if msg_type == wire.MSG_CLIENT_HELLO:
+            return self.handle_client_hello(frame)
+        if msg_type == wire.MSG_FINISHED:
+            return self.handle_finished(frame)
+        if msg_type == wire.MSG_APPLICATION_DATA:
+            return self.receive_app_data(frame)
+        raise HandshakeError("server cannot handle frame type %r" % (msg_type,))

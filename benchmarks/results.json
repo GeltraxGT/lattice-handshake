@@ -1,0 +1,119 @@
+{
+  "schema": "lattice-handshake-benchmarks",
+  "schema_version": 1,
+  "toy_banner": "EDUCATIONAL TOY \u2014 INSECURE PARAMETERS. Never use for real data. Not a TLS replacement, not ML-KEM.",
+  "note": "Pure-Python toy measurements on this machine; not comparable to production ML-KEM implementations.",
+  "kem_sizes_bytes": {
+    "public_key_bytes": 224,
+    "secret_key_bytes": 448,
+    "ciphertext_bytes": 288,
+    "shared_secret_bytes": 32
+  },
+  "kem_declared_size_constants": {
+    "public_key_bytes": 224,
+    "secret_key_bytes": 448,
+    "ciphertext_bytes": 288,
+    "shared_secret_bytes": 32
+  },
+  "warnings": [],
+  "latency_ms": {
+    "keygen": {
+      "trials": 50,
+      "median_ms": 3.67069,
+      "min_ms": 2.028069,
+      "mean_ms": 12.17923588,
+      "p95_ms": 60.243144
+    },
+    "encaps": {
+      "trials": 50,
+      "median_ms": 6.130215,
+      "min_ms": 3.080215,
+      "mean_ms": 15.237585619999999,
+      "p95_ms": 60.354992
+    },
+    "decaps": {
+      "trials": 50,
+      "median_ms": 1.784043,
+      "min_ms": 1.444985,
+      "mean_ms": 4.7206864,
+      "p95_ms": 21.867225
+    },
+    "handshake": {
+      "trials": 20,
+      "median_ms": 49.0376645,
+      "min_ms": 16.20479,
+      "mean_ms": 48.9773736,
+      "p95_ms": 86.432325
+    }
+  },
+  "handshake_wire": {
+    "flights": [
+      {
+        "flight": 1,
+        "direction": "client->server",
+        "bytes": 343,
+        "frames": 1
+      },
+      {
+        "flight": 2,
+        "direction": "server->client",
+        "bytes": 400,
+        "frames": 2
+      },
+      {
+        "flight": 3,
+        "direction": "client->server",
+        "bytes": 36,
+        "frames": 1
+      }
+    ],
+    "total_bytes": 779,
+    "source": "computed from real encoded frames of an actual run"
+  },
+  "size_comparison": [
+    {
+      "name": "Lattice Handshake toy hybrid (this project, measured)",
+      "kind": "measured_toy",
+      "client_share_bytes": 256,
+      "server_share_bytes": 320,
+      "source": "Measured at runtime: X25519 share 32 B + toy KEM public key 224 B (client) / ciphertext 288 B (server), taken from real objects, never hand-typed. Toy parameters, insecure."
+    },
+    {
+      "name": "X25519 (classical only)",
+      "kind": "reference",
+      "client_share_bytes": 32,
+      "server_share_bytes": 32,
+      "source": "RFC 7748: X25519 public key is 32 bytes (reference value)"
+    },
+    {
+      "name": "ML-KEM-768 (KEM only)",
+      "kind": "reference",
+      "client_share_bytes": 1184,
+      "server_share_bytes": 1088,
+      "source": "FIPS 203: ML-KEM-768 encapsulation key 1184 B, ciphertext 1088 B (reference values)"
+    },
+    {
+      "name": "X25519MLKEM768 (hybrid)",
+      "kind": "reference",
+      "client_share_bytes": 1216,
+      "server_share_bytes": 1120,
+      "source": "draft-ietf-tls-ecdhe-mlkem: X25519MLKEM768 share 1216 B client / 1120 B server (reference values)"
+    },
+    {
+      "name": "TLS 1.3 handshake flights (typical)",
+      "kind": "approximate_reference",
+      "client_share_bytes": null,
+      "server_share_bytes": null,
+      "source": "Approximate reference only, not measured: a TLS 1.3 ClientHello/ServerHello flight is typically a few hundred bytes to ~1-2 KB depending on extensions and key shares."
+    }
+  ],
+  "decapsulation_failure_rate": {
+    "trials": 2000,
+    "failures": 0,
+    "observed_rate": 0.0,
+    "below_contract_minimum": false,
+    "analytic_discussion": "Analytic noise-bound discussion (approximate, assumptions stated): with the contract parameters (n=64, q=3329, k=2, centred binomial eta=2) the decryption noise per coefficient is roughly e^T r + e2 - s^T e1 plus encoding rounding. A CBD(eta=2) sample has variance eta/2 = 1, so each product term has variance ~1 and the k*n = 128-term inner products give total noise variance ~257, i.e. a standard deviation of ~16, against a decode threshold of q/4 ~ 832 (>50 standard deviations). A Gaussian approximation therefore puts the failure probability far below anything an empirical run can observe; the exact tail depends on Slice A's encoding details, so no exact analytic probability is claimed here. The empirical 0/N result below is reported with an upper confidence bound, never as 'zero failure'.",
+    "upper_bound_95": 0.0014967448951882512,
+    "summary": "0/2000 failures observed; true failure rate is below 0.0015 with 95% confidence (one-sided Clopper-Pearson upper bound). This is not 'zero failure'."
+  }
+}

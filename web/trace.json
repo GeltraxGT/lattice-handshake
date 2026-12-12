@@ -1,32 +1,32 @@
 {
   "schema": "lattice-handshake-trace",
   "schema_version": 1,
-  "placeholder": true,
-  "status": "placeholder_pending_integration",
+  "placeholder": false,
+  "status": "recorded",
   "toy_banner": "EDUCATIONAL TOY \u2014 INSECURE PARAMETERS. Never use for real data. Not a TLS replacement, not ML-KEM.",
-  "generated_at": null,
-  "generated_by": "placeholder shipped by Slice C; coordinator regenerates from a real run at integration (python -m lattice.trace)",
+  "generated_at": "2026-12-12T14:26:55.176313+00:00",
+  "generated_by": "lattice.trace.build_trace (actual in-process run)",
   "handshake": {
-    "established": null,
-    "total_bytes": null,
+    "established": true,
+    "total_bytes": 779,
     "flights": [
       {
         "flight": 1,
         "direction": "client->server",
-        "bytes": null,
-        "frames": null
+        "bytes": 343,
+        "frames": 1
       },
       {
         "flight": 2,
         "direction": "server->client",
-        "bytes": null,
-        "frames": null
+        "bytes": 400,
+        "frames": 2
       },
       {
         "flight": 3,
         "direction": "client->server",
-        "bytes": null,
-        "frames": null
+        "bytes": 36,
+        "frames": 1
       }
     ],
     "steps": [
@@ -35,110 +35,158 @@
         "section": "handshake",
         "kind": "flight",
         "label": "ClientHello",
-        "description": "Client offers versions/groups, random, X25519 + toy KEM shares.",
+        "description": "Client offers versions/groups in preference order, a 32-byte random, and key shares (X25519 public key + toy lattice KEM public key).",
         "direction": "client->server",
-        "frame_bytes": null,
-        "frame_hex_prefix": null,
-        "frame_hex_truncated": false,
-        "transcript_hash_after": null,
-        "client_state": null,
-        "server_state": null,
+        "frame_bytes": 343,
+        "frame_hex_prefix": "01000153020304030302fe01fe021b426628a10fe270f22ded6d42b2b1800ee4",
+        "frame_hex_truncated": true,
+        "transcript_hash_after": "7309eccea1f0a35f6e2e21da8adb170aecb8021544448f78e9d8d8c73b82e498",
+        "client_state": "HELLO_SENT",
+        "server_state": "START",
         "key_fingerprints": {},
-        "status_text": "Pending integration \u2014 not a recorded run"
+        "status_text": "Frame sent (client->server, 343 bytes)"
       },
       {
         "index": 1,
         "section": "handshake",
         "kind": "flight",
         "label": "ServerHello (+ Finished)",
-        "description": "Server chooses group, sends X25519 share + KEM ciphertext + Finished.",
+        "description": "Server picks version/group, sends its random and key shares (X25519 public key + KEM ciphertext), then its Finished MAC over the transcript hash.",
         "direction": "server->client",
-        "frame_bytes": null,
-        "frame_hex_prefix": null,
-        "frame_hex_truncated": false,
-        "transcript_hash_after": null,
-        "client_state": null,
-        "server_state": null,
+        "frame_bytes": 364,
+        "frame_hex_prefix": "020001680304fe01aac4ae31eef8b48c42a08e037dcccafcb9ccb25b7fb61eb6",
+        "frame_hex_truncated": true,
+        "transcript_hash_after": "7309eccea1f0a35f6e2e21da8adb170aecb8021544448f78e9d8d8c73b82e498",
+        "client_state": "HELLO_SENT",
+        "server_state": "KEYS_DERIVED",
         "key_fingerprints": {},
-        "status_text": "Pending integration \u2014 not a recorded run"
+        "status_text": "Frame sent (server->client, 364 bytes)"
       },
       {
         "index": 2,
         "section": "handshake",
         "kind": "flight",
         "label": "Client Finished",
-        "description": "Client verifies server Finished and sends its own Finished.",
-        "direction": "client->server",
-        "frame_bytes": null,
-        "frame_hex_prefix": null,
-        "frame_hex_truncated": false,
-        "transcript_hash_after": null,
-        "client_state": null,
-        "server_state": null,
+        "description": "Client verifies the server Finished, derives the same keys, and sends its own Finished MAC over the transcript hash.",
+        "direction": "server->client",
+        "frame_bytes": 36,
+        "frame_hex_prefix": "03000020d8210f756c6d0e225b026c37a2e38e67857f49050e64e29e3931f642",
+        "frame_hex_truncated": true,
+        "transcript_hash_after": "2dd897502aa56862117ec4b6dae626586317d0b92ec2f75566ff111fecb4cf8b",
+        "client_state": "KEYS_DERIVED",
+        "server_state": "KEYS_DERIVED",
         "key_fingerprints": {},
-        "status_text": "Pending integration \u2014 not a recorded run"
+        "status_text": "Frame sent (server->client, 36 bytes)"
       },
       {
         "index": 3,
         "section": "handshake",
-        "kind": "key_schedule",
-        "label": "Key schedule",
-        "description": "HKDF-SHA256 over the hybrid secret, transcript hash bound in. Fingerprints only, never raw keys.",
-        "direction": null,
-        "frame_bytes": null,
-        "frame_hex_prefix": null,
-        "frame_hex_truncated": false,
-        "transcript_hash_after": null,
-        "client_state": null,
-        "server_state": null,
+        "kind": "flight",
+        "label": "Client flight",
+        "description": "Frame from client to server.",
+        "direction": "client->server",
+        "frame_bytes": 36,
+        "frame_hex_prefix": "03000020b0b1a247080c0676426369f1a54277d92fb98ecc70742494d9f21b95",
+        "frame_hex_truncated": true,
+        "transcript_hash_after": "1c2fc5acc0ca4566c236803a89baa29303457995ea9dc4572d3b15bda4ded130",
+        "client_state": "ESTABLISHED",
+        "server_state": "KEYS_DERIVED",
         "key_fingerprints": {},
-        "status_text": "Pending integration \u2014 not a recorded run"
+        "status_text": "Frame sent (client->server, 36 bytes)"
       },
       {
         "index": 4,
         "section": "handshake",
-        "kind": "finished_verify",
-        "label": "Finished verified",
-        "description": "Both Finished MACs over the transcript hash verified.",
+        "kind": "key_schedule",
+        "label": "Key schedule",
+        "description": "Hybrid secret (X25519 secret || toy KEM secret) fed to HKDF-SHA256 with the transcript hash bound into salt/info. Only SHA-256 fingerprints of derived keys are shown, never raw key material.",
         "direction": null,
         "frame_bytes": null,
         "frame_hex_prefix": null,
         "frame_hex_truncated": false,
-        "transcript_hash_after": null,
-        "client_state": null,
-        "server_state": null,
+        "transcript_hash_after": "1c2fc5acc0ca4566c236803a89baa29303457995ea9dc4572d3b15bda4ded130",
+        "client_state": "ESTABLISHED",
+        "server_state": "ESTABLISHED",
         "key_fingerprints": {},
-        "status_text": "Pending integration \u2014 not a recorded run"
+        "status_text": "Keys derived (handshake object exposes no keys to fingerprint)"
       },
       {
         "index": 5,
         "section": "handshake",
-        "kind": "established",
-        "label": "Established",
-        "description": "Channel established (toy parameters, not secure).",
+        "kind": "finished_verify",
+        "label": "Finished verified",
+        "description": "Both Finished HMAC-SHA256 values over the transcript hash verified; any tampering with the offered groups/versions in flight would break this check.",
         "direction": null,
         "frame_bytes": null,
         "frame_hex_prefix": null,
         "frame_hex_truncated": false,
-        "transcript_hash_after": null,
-        "client_state": null,
-        "server_state": null,
+        "transcript_hash_after": "1c2fc5acc0ca4566c236803a89baa29303457995ea9dc4572d3b15bda4ded130",
+        "client_state": "ESTABLISHED",
+        "server_state": "ESTABLISHED",
         "key_fingerprints": {},
-        "status_text": "Pending integration \u2014 not a recorded run"
+        "status_text": "Finished verified on both sides"
+      },
+      {
+        "index": 6,
+        "section": "handshake",
+        "kind": "established",
+        "label": "Established",
+        "description": "Channel established. No application data was allowed before this point. Toy parameters: this channel is NOT secure.",
+        "direction": null,
+        "frame_bytes": null,
+        "frame_hex_prefix": null,
+        "frame_hex_truncated": false,
+        "transcript_hash_after": "1c2fc5acc0ca4566c236803a89baa29303457995ea9dc4572d3b15bda4ded130",
+        "client_state": "ESTABLISHED",
+        "server_state": "ESTABLISHED",
+        "key_fingerprints": {},
+        "status_text": "ESTABLISHED (toy, insecure)"
       }
     ]
   },
   "downgrade_attack": {
     "description": "Attacker/server tries to force the classical-only x25519 group instead of the hybrid x25519+lattice-toy group. The client must abort.",
-    "aborted": null,
-    "abort_reason": null,
+    "aborted": true,
+    "abort_reason": "server chose weaker group 0xfe02 than strongest offered 0xfe01; refusing (allow_weaker_group is off)",
     "steps": [
       {
         "index": 0,
         "section": "downgrade_attack",
+        "kind": "flight",
+        "label": "Client flight",
+        "description": "Frame from client to server.",
+        "direction": "client->server",
+        "frame_bytes": 343,
+        "frame_hex_prefix": "01000153020304030302fe01fe02a8390bf6bd2acd6a5d6a9dd2d68ba9fc1e91",
+        "frame_hex_truncated": true,
+        "transcript_hash_after": "a159d4714a255f7757718ca65303a4721d1206038e2576db0925e07ec50a32bb",
+        "client_state": "HELLO_SENT",
+        "server_state": "START",
+        "key_fingerprints": {},
+        "status_text": "Frame sent (client->server, 343 bytes)"
+      },
+      {
+        "index": 1,
+        "section": "downgrade_attack",
+        "kind": "flight",
+        "label": "Server flight",
+        "description": "Frame from server to client.",
+        "direction": "server->client",
+        "frame_bytes": 76,
+        "frame_hex_prefix": "020000480304fe02a158e351b9f6b9e00efb7ca9a8d8cff4e616169b9a3fda39",
+        "frame_hex_truncated": true,
+        "transcript_hash_after": "a159d4714a255f7757718ca65303a4721d1206038e2576db0925e07ec50a32bb",
+        "client_state": "HELLO_SENT",
+        "server_state": "KEYS_DERIVED",
+        "key_fingerprints": {},
+        "status_text": "Frame sent (server->client, 76 bytes)"
+      },
+      {
+        "index": 2,
+        "section": "downgrade_attack",
         "kind": "abort",
         "label": "Downgrade aborted",
-        "description": "Forcing the classical-only group must abort the handshake.",
+        "description": "The weaker classical-only group was refused / Finished verification failed, so the handshake aborted instead of silently downgrading.",
         "direction": null,
         "frame_bytes": null,
         "frame_hex_prefix": null,
@@ -147,17 +195,17 @@
         "client_state": null,
         "server_state": null,
         "key_fingerprints": {},
-        "status_text": "Pending integration \u2014 not a recorded run"
+        "status_text": "ABORTED: server chose weaker group 0xfe02 than strongest offered 0xfe01; refusing (allow_weaker_group is off)"
       }
     ]
   },
   "size_comparison": [
     {
-      "name": "Lattice Handshake toy (this project)",
+      "name": "Lattice Handshake toy hybrid (this project, measured)",
       "kind": "measured_toy",
-      "client_share_bytes": null,
-      "server_share_bytes": null,
-      "source": "pending integration \u2014 measured from real frames once Slices A+B land; not yet recorded"
+      "client_share_bytes": 256,
+      "server_share_bytes": 320,
+      "source": "Measured: X25519 share 32 B + toy KEM public key 224 B (client) / ciphertext 288 B (server), from lattice.kem size constants. Toy parameters, insecure."
     },
     {
       "name": "X25519 (classical only)",
@@ -190,7 +238,7 @@
   ],
   "notes": [
     "EDUCATIONAL TOY \u2014 INSECURE PARAMETERS. Never use for real data. Not a TLS replacement, not ML-KEM.",
-    "PLACEHOLDER trace pending integration: no handshake has been recorded yet and no measured numbers are shown.",
-    "Reference rows are cited reference values, not measurements."
+    "Recorded trace: generated by Python from an actual run; not a live connection.",
+    "Key values are SHA-256 fingerprints only; raw secrets are never recorded."
   ]
 }
