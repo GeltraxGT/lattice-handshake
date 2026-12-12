@@ -1,0 +1,196 @@
+{
+  "schema": "lattice-handshake-trace",
+  "schema_version": 1,
+  "placeholder": true,
+  "status": "placeholder_pending_integration",
+  "toy_banner": "EDUCATIONAL TOY \u2014 INSECURE PARAMETERS. Never use for real data. Not a TLS replacement, not ML-KEM.",
+  "generated_at": null,
+  "generated_by": "placeholder shipped by Slice C; coordinator regenerates from a real run at integration (python -m lattice.trace)",
+  "handshake": {
+    "established": null,
+    "total_bytes": null,
+    "flights": [
+      {
+        "flight": 1,
+        "direction": "client->server",
+        "bytes": null,
+        "frames": null
+      },
+      {
+        "flight": 2,
+        "direction": "server->client",
+        "bytes": null,
+        "frames": null
+      },
+      {
+        "flight": 3,
+        "direction": "client->server",
+        "bytes": null,
+        "frames": null
+      }
+    ],
+    "steps": [
+      {
+        "index": 0,
+        "section": "handshake",
+        "kind": "flight",
+        "label": "ClientHello",
+        "description": "Client offers versions/groups, random, X25519 + toy KEM shares.",
+        "direction": "client->server",
+        "frame_bytes": null,
+        "frame_hex_prefix": null,
+        "frame_hex_truncated": false,
+        "transcript_hash_after": null,
+        "client_state": null,
+        "server_state": null,
+        "key_fingerprints": {},
+        "status_text": "Pending integration \u2014 not a recorded run"
+      },
+      {
+        "index": 1,
+        "section": "handshake",
+        "kind": "flight",
+        "label": "ServerHello (+ Finished)",
+        "description": "Server chooses group, sends X25519 share + KEM ciphertext + Finished.",
+        "direction": "server->client",
+        "frame_bytes": null,
+        "frame_hex_prefix": null,
+        "frame_hex_truncated": false,
+        "transcript_hash_after": null,
+        "client_state": null,
+        "server_state": null,
+        "key_fingerprints": {},
+        "status_text": "Pending integration \u2014 not a recorded run"
+      },
+      {
+        "index": 2,
+        "section": "handshake",
+        "kind": "flight",
+        "label": "Client Finished",
+        "description": "Client verifies server Finished and sends its own Finished.",
+        "direction": "client->server",
+        "frame_bytes": null,
+        "frame_hex_prefix": null,
+        "frame_hex_truncated": false,
+        "transcript_hash_after": null,
+        "client_state": null,
+        "server_state": null,
+        "key_fingerprints": {},
+        "status_text": "Pending integration \u2014 not a recorded run"
+      },
+      {
+        "index": 3,
+        "section": "handshake",
+        "kind": "key_schedule",
+        "label": "Key schedule",
+        "description": "HKDF-SHA256 over the hybrid secret, transcript hash bound in. Fingerprints only, never raw keys.",
+        "direction": null,
+        "frame_bytes": null,
+        "frame_hex_prefix": null,
+        "frame_hex_truncated": false,
+        "transcript_hash_after": null,
+        "client_state": null,
+        "server_state": null,
+        "key_fingerprints": {},
+        "status_text": "Pending integration \u2014 not a recorded run"
+      },
+      {
+        "index": 4,
+        "section": "handshake",
+        "kind": "finished_verify",
+        "label": "Finished verified",
+        "description": "Both Finished MACs over the transcript hash verified.",
+        "direction": null,
+        "frame_bytes": null,
+        "frame_hex_prefix": null,
+        "frame_hex_truncated": false,
+        "transcript_hash_after": null,
+        "client_state": null,
+        "server_state": null,
+        "key_fingerprints": {},
+        "status_text": "Pending integration \u2014 not a recorded run"
+      },
+      {
+        "index": 5,
+        "section": "handshake",
+        "kind": "established",
+        "label": "Established",
+        "description": "Channel established (toy parameters, not secure).",
+        "direction": null,
+        "frame_bytes": null,
+        "frame_hex_prefix": null,
+        "frame_hex_truncated": false,
+        "transcript_hash_after": null,
+        "client_state": null,
+        "server_state": null,
+        "key_fingerprints": {},
+        "status_text": "Pending integration \u2014 not a recorded run"
+      }
+    ]
+  },
+  "downgrade_attack": {
+    "description": "Attacker/server tries to force the classical-only x25519 group instead of the hybrid x25519+lattice-toy group. The client must abort.",
+    "aborted": null,
+    "abort_reason": null,
+    "steps": [
+      {
+        "index": 0,
+        "section": "downgrade_attack",
+        "kind": "abort",
+        "label": "Downgrade aborted",
+        "description": "Forcing the classical-only group must abort the handshake.",
+        "direction": null,
+        "frame_bytes": null,
+        "frame_hex_prefix": null,
+        "frame_hex_truncated": false,
+        "transcript_hash_after": null,
+        "client_state": null,
+        "server_state": null,
+        "key_fingerprints": {},
+        "status_text": "Pending integration \u2014 not a recorded run"
+      }
+    ]
+  },
+  "size_comparison": [
+    {
+      "name": "Lattice Handshake toy (this project)",
+      "kind": "measured_toy",
+      "client_share_bytes": null,
+      "server_share_bytes": null,
+      "source": "pending integration \u2014 measured from real frames once Slices A+B land; not yet recorded"
+    },
+    {
+      "name": "X25519 (classical only)",
+      "kind": "reference",
+      "client_share_bytes": 32,
+      "server_share_bytes": 32,
+      "source": "RFC 7748: X25519 public key is 32 bytes (reference value)"
+    },
+    {
+      "name": "ML-KEM-768 (KEM only)",
+      "kind": "reference",
+      "client_share_bytes": 1184,
+      "server_share_bytes": 1088,
+      "source": "FIPS 203: ML-KEM-768 encapsulation key 1184 B, ciphertext 1088 B (reference values)"
+    },
+    {
+      "name": "X25519MLKEM768 (hybrid)",
+      "kind": "reference",
+      "client_share_bytes": 1216,
+      "server_share_bytes": 1120,
+      "source": "draft-ietf-tls-ecdhe-mlkem: X25519MLKEM768 share 1216 B client / 1120 B server (reference values)"
+    },
+    {
+      "name": "TLS 1.3 handshake flights (typical)",
+      "kind": "approximate_reference",
+      "client_share_bytes": null,
+      "server_share_bytes": null,
+      "source": "Approximate reference only, not measured: a TLS 1.3 ClientHello/ServerHello flight is typically a few hundred bytes to ~1-2 KB depending on extensions and key shares."
+    }
+  ],
+  "notes": [
+    "EDUCATIONAL TOY \u2014 INSECURE PARAMETERS. Never use for real data. Not a TLS replacement, not ML-KEM.",
+    "PLACEHOLDER trace pending integration: no handshake has been recorded yet and no measured numbers are shown.",
+    "Reference rows are cited reference values, not measurements."
+  ]
+}
